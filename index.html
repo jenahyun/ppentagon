@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PENTAGON — 유니버스를 위한 다섯 가지</title>
+<style>
+  :root{
+    --void:#150c2b;
+    --void-2:#1e1240;
+    --coral:#ff4f81;
+    --cyan:#39e6d0;
+    --gold:#ffcf5c;
+    --paper:#f4eefc;
+    --dim:#a99bcb;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background:var(--void);
+    color:var(--paper);
+    font-family:'Helvetica Neue', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  /* ===== HERO ===== */
+  header.hero{
+    position:relative;
+    padding: 8vw 6vw 6vw;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,79,129,0.25), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(57,230,208,0.2), transparent 40%),
+      var(--void);
+  }
+
+  .hero .eyebrow{ margin-bottom:1.2rem; }
+
+  h1.title{
+    font-size:clamp(3rem, 11vw, 8rem);
+    font-weight:900;
+    letter-spacing:-0.02em;
+    line-height:0.9;
+    background: linear-gradient(100deg, #fff 20%, var(--gold) 55%, var(--coral) 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero .sub{
+    margin-top:1.6rem;
+    max-width:46ch;
+    color:var(--dim);
+    font-size:1.05rem;
+  }
+
+  .hero .meta{
+    margin-top:2.4rem;
+    display:flex;
+    gap:2.4rem;
+    flex-wrap:wrap;
+    font-size:0.85rem;
+  }
+
+  .hero .meta div span{
+    display:block;
+    color:var(--dim);
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    margin-bottom:0.3rem;
+  }
+
+  /* ===== 5가지 덕목: 별 다이어그램 ===== */
+  section.virtues{
+    padding: 4vw 6vw 8vw;
+  }
+
+  .virtues-head{
+    text-align:center;
+    margin-bottom:3rem;
+  }
+
+  .virtues-head h2{
+    font-size:1.9rem;
+    font-weight:800;
+    margin-top:0.6rem;
+  }
+
+  .virtues-head p{
+    color:var(--dim);
+    max-width:52ch;
+    margin: 0.8rem auto 0;
+    font-size:0.95rem;
+  }
+
+  .star-wrap{
+    display:flex;
+    justify-content:center;
+    margin: 3rem 0;
+  }
+
+  .star-wrap svg{ max-width:460px; width:100%; }
+
+  .point{
+    fill: var(--void-2);
+    stroke: var(--coral);
+    stroke-width:1.4;
+    transition: fill 0.35s ease, stroke 0.35s ease;
+  }
+
+  .point-group:hover .point{ fill:#2a1a52; stroke: var(--gold); }
+
+  .point-label{
+    font-size:13px;
+    font-weight:700;
+    fill: var(--paper);
+    text-anchor:middle;
+  }
+
+  .point-sub{
+    font-size:9px;
+    fill: var(--dim);
+    text-anchor:middle;
+  }
+
+  .core-word{
+    font-size:15px;
+    font-weight:900;
+    fill: var(--gold);
+    text-anchor:middle;
+    letter-spacing:0.15em;
+  }
+
+  /* ===== 멤버 ===== */
+  section.members{
+    background:var(--void-2);
+    padding: 6vw;
+  }
+
+  .members-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:3rem;
+  }
+
+  .members-head h2{ font-size:1.9rem; font-weight:800; }
+  .members-head span{ color:var(--dim); font-size:0.85rem; }
+
+  .member-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .member{
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:1.4rem 1.2rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .member:hover{
+    border-color: var(--coral);
+    transform: translateY(-4px);
+  }
+
+  .member .badge{
+    width:44px; height:44px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900;
+    font-size:1rem;
+    margin-bottom:1rem;
+    background: linear-gradient(135deg, var(--coral), var(--gold));
+    color:var(--void);
+  }
+
+  .member .name{ font-weight:800; font-size:1.05rem; }
+  .member .role{ color:var(--dim); font-size:0.8rem; margin-top:0.2rem; }
+  .member.former{ opacity:0.55; }
+  .member.former .badge{ background: linear-gradient(135deg, #55507a, #7a7396); }
+
+  /* ===== 타임라인 ===== */
+  section.timeline{
+    padding: 6vw;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .timeline-head{ text-align:center; margin-bottom:3rem; }
+  .timeline-head h2{ font-size:1.9rem; font-weight:800; }
+
+  .tl-item{
+    display:grid;
+    grid-template-columns: 100px 1fr;
+    gap:1.4rem;
+    padding: 1.3rem 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .tl-item:last-child{ border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  .tl-item .year{
+    font-weight:800;
+    color: var(--cyan);
+  }
+
+  .tl-item .desc{ color:var(--paper); font-size:0.95rem; }
+  .tl-item .desc .tag{ color:var(--dim); font-size:0.8rem; display:block; margin-top:0.2rem; }
+
+  footer{
+    padding: 3rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    color:var(--dim);
+    border-top:1px solid rgba(255,255,255,0.08);
+  }
+
+  @media (max-width:640px){
+    .hero .meta{ gap:1.4rem; }
+    section.timeline{ padding: 10vw 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">CUBE ENTERTAINMENT · 다국적 보이그룹</div>
+  <h1 class="title">PENTAGON</h1>
+  <p class="sub">
+    보컬/랩, 댄스, 팀워크, 마인드, 끼 — K-POP 아이돌에게 필요한 다섯 가지 덕목을
+    모두 갖췄다는 의미를 담은 이름. 2016년 데뷔한 9인조(전 10인조) 다국적 그룹으로,
+    팬덤명은 '유니버스(UNIVERSE)'다.
+  </p>
+  <div class="meta">
+    <div><span>데뷔</span>2016.10.10</div>
+    <div><span>소속사</span>큐브엔터테인먼트</div>
+    <div><span>구성</span>한국 7 · 일본 1 · 중국 1</div>
+    <div><span>팬덤명</span>유니버스</div>
+  </div>
+</header>
+
+<section class="virtues">
+  <div class="virtues-head">
+    <div class="eyebrow">FIVE VIRTUES</div>
+    <h2>펜타곤을 이루는 다섯 개의 꼭짓점</h2>
+    <p>그룹명 'PENTAGON'은 오각형의 다섯 꼭짓점처럼, 아이돌에게 필요한 다섯 가지 자질이
+      한 팀 안에 고르게 서 있다는 뜻을 담고 있다.</p>
+  </div>
+
+  <div class="star-wrap">
+    <svg viewBox="0 0 400 400">
+      <!-- 오각별 다이어그램: 5개 꼭짓점 = 5가지 덕목 -->
+      <g class="point-group">
+        <polygon class="point" points="200,40 240,150 360,150 264,220 300,335 200,262 100,335 136,220 40,150 160,150"/>
+      </g>
+      <text x="200" y="70" class="point-label">보컬 / 랩</text>
+      <text x="335" y="165" class="point-label">댄스</text>
+      <text x="285" y="320" class="point-label">팀워크</text>
+      <text x="115" y="320" class="point-label">마인드</text>
+      <text x="65" y="165" class="point-label">끼</text>
+      <text x="200" y="205" class="core-word">PENTA</text>
+    </svg>
+  </div>
+</section>
+
+<section class="members">
+  <div class="members-head">
+    <div>
+      <div class="eyebrow">LINE-UP</div>
+      <h2>멤버</h2>
+    </div>
+    <span>현재 9인 체제 · 전 멤버 1명</span>
+  </div>
+  <div class="member-grid">
+    <div class="member"><div class="badge">후</div><div class="name">후이</div><div class="role">리더 · 메인보컬</div></div>
+    <div class="member"><div class="badge">진</div><div class="name">진호</div><div class="role">메인보컬</div></div>
+    <div class="member"><div class="badge">홍</div><div class="name">홍석</div><div class="role">리드보컬</div></div>
+    <div class="member"><div class="badge">신</div><div class="name">신원</div><div class="role">리드래퍼</div></div>
+    <div class="member"><div class="badge">여</div><div class="name">여원</div><div class="role">보컬</div></div>
+    <div class="member"><div class="badge">옌</div><div class="name">옌안</div><div class="role">보컬</div></div>
+    <div class="member"><div class="badge">유</div><div class="name">유토</div><div class="role">메인댄서</div></div>
+    <div class="member"><div class="badge">키</div><div class="name">키노</div><div class="role">메인댄서 · 리드래퍼</div></div>
+    <div class="member"><div class="badge">우</div><div class="name">우석</div><div class="role">메인래퍼</div></div>
+    <div class="member former"><div class="badge">이</div><div class="name">이던</div><div class="role">전 멤버 · 래퍼</div></div>
+  </div>
+</section>
+
+<section class="timeline">
+  <div class="timeline-head">
+    <div class="eyebrow">DISCOGRAPHY</div>
+    <h2>주요 발자취</h2>
+  </div>
+  <div class="tl-item">
+    <div class="year">2016</div>
+    <div class="desc">미니 1집 《PENTAGON》으로 데뷔<span class="tag">서바이벌 '펜타곤 메이커'를 통해 10인 라인업 확정</span></div>
+  </div>
+  <div class="tl-item">
+    <div class="year">2018</div>
+    <div class="desc">'빛나리'가 역주행하며 대중적 인지도 상승<span class="tag">미니 6집 《Positive》 수록곡</span></div>
+  </div>
+  <div class="tl-item">
+    <div class="year">2020</div>
+    <div class="desc">'데이지'로 데뷔 후 첫 음악방송 1위<span class="tag">데뷔 1472일 만의 성과</span></div>
+  </div>
+  <div class="tl-item">
+    <div class="year">2021</div>
+    <div class="desc">'DO or NOT'으로 첫 음원차트 1위 달성</div>
+  </div>
+  <div class="tl-item">
+    <div class="year">2022</div>
+    <div class="desc">데뷔 1944일 만에 지상파 음악방송 1위<span class="tag">멤버들이 눈물을 보인 순간으로 회자</span></div>
+  </div>
+</section>
+
+<footer>
+  <span>PENTAGON — UNIVERSE</span>
+  <span>GITHUB PAGES DEPLOYMENT PRACTICE</span>
+</footer>
+
+</body>
+</html>
